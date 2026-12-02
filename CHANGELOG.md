@@ -6,6 +6,23 @@ numbering at 0.1.0, so the numbers here do not continue upstream's. Pane's own
 release history is kept verbatim in
 [docs/upstream-changelog.md](docs/upstream-changelog.md).
 
+## 0.1.9 — 2026-12-02
+
+### Fixed
+
+- **Four dependency security advisories cleared; no app code changed.** The
+  SQLite built into the app moves to 3.54.1 (libsqlite3-sys 0.39.1, through
+  rusqlite 0.41), closing a bug where a crafted database file and its
+  write-ahead log could make ordinary queries return stray bytes of the
+  app's memory. The app keeps its own history in SQLite and reads the local
+  databases several provider apps keep (Cursor, for one), so this is the
+  one that matters here. The other three are precautionary. The URL parser
+  (url 2.5.9) no longer overflows the stack on a deeply nested `blob:`
+  address. The cookie library Tauri carries (cookie 0.18.3) fixes repeated
+  nonces on encrypted cookies, a feature this build does not include. The
+  QUIC socket layer (quinn-udp 0.5.16) is named in the lockfile and never
+  built into the app, which does not speak QUIC.
+
 ## 0.1.8 — 2026-11-04
 
 ### Fixed
