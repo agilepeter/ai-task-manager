@@ -82,6 +82,25 @@ Where distribution stands, and what each remaining step needs. Checked 2026-09-2
   screenshots show 0.1.7; `docs/promo.png` was retaken. Not verified on a macOS 27 machine; the
   reporter was asked to confirm.
 
+- **v0.1.8 was published on 2026-11-04** (21:14 UTC) from tag `v0.1.8` (commit f104c21, run
+  41912168211) by the `publish` job. A dependency-only release: the lockfile that cleared fifteen
+  RustSec advisories (rustls, rustls-webpki, webpki-roots, and zip 9 through tauri-plugin-updater
+  2.14.1), no app code changed. The product page's version spots and the changelog page were
+  regenerated with `scripts/changelog-page.py` alone, so the demo rebuild in step 4 and the images
+  in step 5 were skipped: the page's embedded demo and its screenshots went on reading 0.1.7 until
+  0.1.9 rebuilt them.
+
+- **v0.1.9 was published on 2026-12-02** (23:23 UTC) from tag `v0.1.9` (commit 09f8a65, run
+  46992207121) by the `publish` job, after CI (run 46981558939) and the Audit (run 46981558984)
+  passed on the same commit. Dependency-only again, clearing the four advisories the weekly Audit
+  had failed on since 2026-11-16: SQLite 3.54.1 (libsqlite3-sys 0.39.1 through rusqlite 0.41, the
+  one manifest change), url 2.5.9, cookie 0.18.3 and quinn-udp 0.5.16. Checked afterwards: the
+  three installers and the update feed answer, the feed names 0.1.9 with all seven platform
+  entries signed, and the downloaded dmg mounts as the 0.1.9 universal bundle with SQLite 3.54.1
+  in its binary. Steps 4 and 5 were run in full, so the product page, its demo, its changelog page
+  and its screenshots show 0.1.9, and `docs/promo.png` was retaken; the site's llms rows and
+  sitemap dates, last touched at 0.1.7, were brought current.
+
 ## Not yet on, and why
 
 1. **Update checks are opt-in and off by default.** A Settings toggle (`updateChecks`) turns them
@@ -141,6 +160,9 @@ Where distribution stands, and what each remaining step needs. Checked 2026-09-2
    `task-manager/shots/`, and copy `promo.png` over `docs/promo.png`. Every image carries
    the version in its footer, so a stale one can be seen at a glance: `docs/promo.png`
    showed v0.1.0 through five releases because no step named it.
+   That footer makes every release one that changed a screen, a dependency-only one included:
+   0.1.8 skipped steps 4 and 5 and left the page's demo and images reading 0.1.7 beside a page
+   that said 0.1.8.
 
 ## Still upstream's
 
